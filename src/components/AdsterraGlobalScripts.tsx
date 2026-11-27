@@ -35,15 +35,19 @@ export const AdsterraGlobalScripts: React.FC = () => {
     };
   }, [registerSlot, unregisterSlot]);
 
-  // Dynamically inject real Popunder <script> when configured
+  // Inject Popunder <script> dynamically only if not already present in index.html
   useEffect(() => {
     const url = config.popunderScriptUrl?.trim();
     if (!url || (!url.startsWith('http://') && !url.startsWith('https://') && !url.startsWith('//'))) {
       return;
     }
+    const alreadyExists = document.querySelector(`script[src="${url}"]`);
+    if (alreadyExists) return;
+
     const script = document.createElement('script');
     script.type = 'text/javascript';
     script.src = url;
+    script.setAttribute('data-cfasync', 'false');
     script.async = true;
     script.dataset.adsterraGlobal = 'popunder';
     document.head.appendChild(script);
@@ -52,15 +56,19 @@ export const AdsterraGlobalScripts: React.FC = () => {
     };
   }, [config.popunderScriptUrl]);
 
-  // Dynamically inject real Social Bar <script> when configured
+  // Inject Social Bar <script> dynamically only if not already present in index.html
   useEffect(() => {
     const url = config.socialBarScriptUrl?.trim();
     if (!url || (!url.startsWith('http://') && !url.startsWith('https://') && !url.startsWith('//'))) {
       return;
     }
+    const alreadyExists = document.querySelector(`script[src="${url}"]`);
+    if (alreadyExists) return;
+
     const script = document.createElement('script');
     script.type = 'text/javascript';
     script.src = url;
+    script.setAttribute('data-cfasync', 'false');
     script.async = true;
     script.dataset.adsterraGlobal = 'social-bar';
     document.body.appendChild(script);
@@ -69,12 +77,12 @@ export const AdsterraGlobalScripts: React.FC = () => {
     };
   }, [config.socialBarScriptUrl]);
 
+  const hasLiveSocialBar = Boolean(config.socialBarScriptUrl?.trim());
   const smartHref = config.smartlinkUrl || '#adsterra-social-bar';
   const isExternalSmart = smartHref.startsWith('http');
 
   return (
     <>
-      {/* Hidden semantic markers for Popunder & Social Bar DOM verification */}
       <div
         data-adsterra-slot="global-popunder-hook"
         data-adsterra-format="popunder"
@@ -82,6 +90,14 @@ export const AdsterraGlobalScripts: React.FC = () => {
         aria-hidden="true"
       >
         Adsterra Popunder Global Trigger Active
+      </div>
+      <div
+        data-adsterra-slot="global-social-bar-hook"
+        data-adsterra-format="social-bar"
+        className="sr-only"
+        aria-hidden="true"
+      >
+        Adsterra Social Bar Global Script Active
       </div>
 
       {/* Dev / Preview Live Ad Counter Badge (Bottom Left) */}
@@ -151,11 +167,9 @@ export const AdsterraGlobalScripts: React.FC = () => {
         </div>
       )}
 
-      {/* Floating Adsterra Social Bar Placeholder (Bottom Right, compact & dismissible) */}
-      {!socialBarDismissed && (
+      {/* Placeholder Social Bar only shown when no live Social Bar script URL is active */}
+      {!hasLiveSocialBar && !socialBarDismissed && (
         <div
-          data-adsterra-slot="global-social-bar-hook"
-          data-adsterra-format="social-bar"
           className="fixed bottom-3 right-3 z-40 hidden sm:flex max-w-[320px] items-center justify-between gap-2.5 border border-slate-300 bg-white px-3 py-2 shadow-lg"
         >
           <div className="min-w-0">

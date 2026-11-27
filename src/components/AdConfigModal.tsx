@@ -159,7 +159,7 @@ export const AdConfigModal: React.FC = () => {
 
               <div>
                 <label className="block text-xs font-medium text-slate-700">
-                  Smartlink Direct URL
+                  Primary Smartlink URL
                 </label>
                 <input
                   type="text"
@@ -167,7 +167,52 @@ export const AdConfigModal: React.FC = () => {
                   onChange={(e) =>
                     setDraft({ ...draft, smartlinkUrl: e.target.value })
                   }
-                  placeholder="https://www.effectivegatecpm.com/..."
+                  placeholder="https://asiaso.org/4/..."
+                  className="mt-1 w-full border border-slate-300 px-3 py-2 font-mono text-xs focus:border-blue-900 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-700">
+                  Secondary Smartlink URL
+                </label>
+                <input
+                  type="text"
+                  value={draft.smartlinkSecondaryUrl}
+                  onChange={(e) =>
+                    setDraft({ ...draft, smartlinkSecondaryUrl: e.target.value })
+                  }
+                  placeholder="https://asiaso.org/4/..."
+                  className="mt-1 w-full border border-slate-300 px-3 py-2 font-mono text-xs focus:border-blue-900 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-700">
+                  Native Banner Script URL
+                </label>
+                <input
+                  type="text"
+                  value={draft.nativeBannerScriptUrl}
+                  onChange={(e) =>
+                    setDraft({ ...draft, nativeBannerScriptUrl: e.target.value })
+                  }
+                  placeholder="https://brijmohan.org/21/..."
+                  className="mt-1 w-full border border-slate-300 px-3 py-2 font-mono text-xs focus:border-blue-900 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-700">
+                  Native Container ID
+                </label>
+                <input
+                  type="text"
+                  value={draft.nativeContainerId}
+                  onChange={(e) =>
+                    setDraft({ ...draft, nativeContainerId: e.target.value })
+                  }
+                  placeholder="container-..."
                   className="mt-1 w-full border border-slate-300 px-3 py-2 font-mono text-xs focus:border-blue-900 focus:outline-none"
                 />
               </div>
@@ -182,7 +227,7 @@ export const AdConfigModal: React.FC = () => {
                   onChange={(e) =>
                     setDraft({ ...draft, invokeHost: e.target.value })
                   }
-                  placeholder="www.highperformanceformat.com"
+                  placeholder="brijmohan.org/22"
                   className="mt-1 w-full border border-slate-300 px-3 py-2 font-mono text-xs focus:border-blue-900 focus:outline-none"
                 />
               </div>

@@ -10,9 +10,11 @@ export interface FaqItem {
 export const InlineSmartlink: React.FC<{
   text: string;
   slotTag?: string;
-}> = ({ text }) => {
+}> = ({ text, slotTag = '' }) => {
   const { config, openConfigModal } = useAdCounter();
-  const href = config.smartlinkUrl || '#smartlink';
+  const useSecondary = slotTag.length % 2 === 1 && Boolean(config.smartlinkSecondaryUrl);
+  const href =
+    (useSecondary ? config.smartlinkSecondaryUrl : config.smartlinkUrl) || '#smartlink';
   const isExternal = href.startsWith('http');
 
   return (

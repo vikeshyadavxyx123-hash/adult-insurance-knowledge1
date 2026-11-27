@@ -27,7 +27,7 @@ interface AdCounterContextValue {
   closeConfigModal: () => void;
 }
 
-const STORAGE_KEY = 'clearpolicy_adsterra_config_v1';
+const STORAGE_KEY = 'clearpolicy_adsterra_config_v2';
 
 const AdCounterContext = createContext<AdCounterContextValue | null>(null);
 

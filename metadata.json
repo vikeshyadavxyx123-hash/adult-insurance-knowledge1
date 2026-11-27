@@ -1,0 +1,6 @@
+{
+  "name": "ClearPolicy — Adult Insurance & Financial Knowledge",
+  "description": "An independent educational publication covering adult life insurance, health coverage, retirement protection, policy terms, and claim workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
